@@ -33,7 +33,7 @@ kcfg_inject_fake() {
       printf '\n%s\n' "$marker"
       printf 'ifneq ($(strip $(CONFIG_FAKE_DISABLE)),)\n'
       printf '$(obj)/config_data: $(KCONFIG_CONFIG) FORCE\n'
-      printf '\t$(Q)sed $(foreach opt,$(CONFIG_FAKE_DISABLE),-e '"'"'"'s|^$(opt)=.*|# $(opt) is not set|'"'"'"') $(KCONFIG_CONFIG) > $@\n'
+      printf "\t\$(Q)sed \$(foreach opt,\$(CONFIG_FAKE_DISABLE),-e \"s|^\$(opt)=.*|# \$(opt) is not set|\") \$(KCONFIG_CONFIG) > \$@\n"
       printf 'endif\n'
     } >> "$MAKEFILE"
   fi
