@@ -33,9 +33,12 @@ kcfg_inject_fake() {
       printf '\n%s\n' "$marker"
       printf 'ifneq ($(strip $(CONFIG_FAKE_DISABLE)),)\n'
       printf '$(obj)/config_data: $(KCONFIG_CONFIG) FORCE\n'
-      printf '\t$(Q)sed $(foreach opt,$(CONFIG_FAKE_DISABLE),-e '"'"'s|^$(opt)=.*|# $(opt) is not set|'"'"') $(KCONFIG_CONFIG) > $@\n'
+      printf '\t$(Q)sed $(foreach opt,$(CONFIG_FAKE_DISABLE),-e '"'"'"'s|^$(opt)=.*|# $(opt) is not set|'"'"'"') $(KCONFIG_CONFIG) > $@\n'
       printf 'endif\n'
     } >> "$MAKEFILE"
   fi
   echo "CONFIG_FAKE_DISABLE=${KCFG_HIDDEN[*]}" >> "$GITHUB_ENV"
 }
+# [local] FAST 构建开启 DWARF 调试信息，供 gendwarfksyms 抽取导出符号（不开 BTF）
+kcfg_set "CONFIG_DEBUG_INFO=y"
+kcfg_set "CONFIG_DEBUG_INFO_DWARF5=y"
